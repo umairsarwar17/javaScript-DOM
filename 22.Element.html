@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="box"></div>
+    <div class="child"></div>
+    <div id="listBox">
+    <ul id="list"></ul>
+    <button id="addBtn">Add Item</button>
+</div>
+    <script>
+/*
+New elements create karna
+Elements ko page me insert karna
+Remove karna
+Replace karna
+Clone karna
+Traversing (parent, child, sibling access)
+*/
+//Element Create Karna
+let newElement = document.createElement("h1");
+newElement.textContent = "Hello Umair";
+//newElement.innerHTML = "<span>Hi</span>";
+let box = document.getElementById("box");
+box.append(newElement);
+//to add at start you can use pre,also can add before and after class
+box.prepend(newElement);
+box.before(newElement);
+box.after(newElement);
+//to remove
+newElement.remove();
+//to replace
+let newHeading = document.createElement("h2");
+newHeading.textContent = "Replaced";
+box.replaceWith(newHeading);
+//or
+box.replaceChild(newHeading, oldElement);
+///////DOM Traversing
+let child = document.querySelector(".child");
+console.log(child.parentElement);
+let parent = document.querySelector(".parent");
+console.log(parent.children);
+parent.firstElementChild;
+parent.lastElementChild;
+child.nextElementSibling;
+child.previousElementSibling;
+
+//////project
+let list = document.getElementById("list");
+let button = document.getElementById("addBtn");
+
+button.addEventListener("click", function(){
+
+    let li = document.createElement("li");
+    li.textContent = "New Item";
+
+    list.append(li);
+
+});
+    </script>
+</body>
+</html>

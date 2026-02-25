@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Document Object Model</h1>
+    <h1 id="mainHeading">Hello</h1>
+
+    <p class="textLine">A</p>
+    <p class="textLine">B</p>
+    <div id="containerBox">
+      <p class="itemClass">One</p>
+      <p class="itemClass">Two</p>
+    </div>
+    <script>
+      /*
+document object kya hota hai
+getElementById()
+getElementsByClassName()
+getElementsByTagName()
+querySelector()
+querySelectorAll()
+HTMLCollection vs NodeList
+Special document properties
+Live vs Static collections
+        */
+      /* document object
+jab browser HTML load karta hai to wo usko ek tree structure me convert karta hai.
+JS us tree ko document object ke through access karti hai.
+      */
+      console.log(document);
+      /*
+console.log(document.body); poora visible page
+console.log(document.head); meta, title, link
+console.log(document.title); page ka title
+console.log(document.URL);  page ka address
+     */
+      //getElementById()
+      let headingVar = document.getElementById("mainHeading");
+      //console.log(headingVar);
+      //getElementsByClassName()
+      let paragraphList = document.getElementsByClassName("textLine");
+      //console.log(paragraphList);
+      //getElementsByTagName()
+      let divItems = document.getElementsByTagName("div");
+      //console.log(divItems)
+      //querySelector() its a modren way to get element by class or id just using . or #
+      let firstBox = document.querySelector(".textLine");
+      firstBox.innerHTML = "hello-Wolrd";
+      //querySelectorAll()
+      let allBoxes = document.querySelectorAll(".textLine");
+      allBoxes.forEach((oneItem)=>{
+    oneItem.style.color = "red";
+});
+      /*
+      document.body
+document.head
+document.title
+document.links
+document.images
+      */
+      let containerRef = document.getElementById("containerBox");
+      let firstItem = document.querySelector(".itemClass")
+      let allItems = document.querySelectorAll(".itemClass");
+      console.log(containerRef);
+      console.log(firstItem);
+      console.log(allItems);
+
+    </script>
+  </body>
+</html>

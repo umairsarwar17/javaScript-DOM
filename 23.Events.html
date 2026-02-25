@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button id="btn">Click Me</button>
+    <h2 id="text">Hello</h2>
+    <div id="box" style="width: 200px; height: 200px; background: red"></div>
+    <input type="text" id="input" />
+    <h3 id="output"></h3>
+    <form id="myForm">
+      <input type="text" />
+      <button type="submit">Submit</button>
+    </form>
+    <div id="parent" style="padding: 30px; background: lightblue">
+      <button id="child">Click</button>
+    </div>
+    <ul id="list">
+      <li>Item 1</li>
+      <li>Item 2</li>
+      <li>Item 3</li>
+    </ul>
+
+    <input type="text" id="taskInput" />
+    <button id="addTask">Add</button>
+    <ul id="taskList"></ul>
+    <script>
+      /*
+1️⃣ Event kya hota hai
+2️⃣ addEventListener
+3️⃣ Click Event
+4️⃣ Mouse Events
+5️⃣ Keyboard Events
+6️⃣ Form Events
+7️⃣ Event Object
+8️⃣ preventDefault
+9️⃣ Event Bubbling
+🔟 Event Delegation
+*/
+      let button = document.getElementById("btn");
+      let text = document.getElementById("text");
+      button.addEventListener("click", function () {
+        text.textContent = "Button Clicked!";
+      });
+      //mouse event
+      let box = document.getElementById("box");
+      box.addEventListener("mouseover", function () {
+        box.style.backgroundColor = "blue";
+      });
+      box.addEventListener("mouseout", function () {
+        box.style.backgroundColor = "red";
+      });
+      //keyboard event
+      let input = document.getElementById("input");
+      let output = document.getElementById("output");
+
+      input.addEventListener("keyup", function () {
+        output.textContent = input.value;
+      });
+      //Event Object   Har event me ek special object milta hai
+      element.addEventListener("click", function (event) {
+        console.log(event);
+      });
+      //preventDefault() use to stop default behavior
+      let form = document.getElementById("myForm");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        alert("Form Submitted Without Refresh");
+      });
+      //event budding
+      let parent = document.getElementById("parent");
+      let child = document.getElementById("child");
+      parent.addEventListener("click", function () {
+        console.log("Parent Clicked");
+      });
+      child.addEventListener("click", function () {
+        console.log("Child Clicked");
+      });
+      //Event Delegation
+      let list = document.getElementById("list");
+      list.addEventListener("click", function (e) {
+        if (e.target.tagName === "LI") {
+          e.target.style.color = "red";
+        }
+      });
+
+      let input1 = document.getElementById("taskInput");
+      let button1 = document.getElementById("addTask");
+      let list1 = document.getElementById("taskList");
+
+      button.addEventListener("click", function () {
+        let li = document.createElement("li");
+        li.textContent = input1.value;
+
+        list1.append(li);
+
+        input1.value = "";
+      });
+
+      list1.addEventListener("click", function (e) {
+        if (e.target.tagName === "LI") {
+          e.target.remove();
+        }
+      });
+    </script>
+  </body>
+</html>

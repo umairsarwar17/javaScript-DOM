@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <div id="boxOne">
+    <p>Hello</p>
+    </div>
+     <p class="card">Two</p>
+<!-- to understand innertext -->
+<div id="textBox">
+    Hello
+    <span style="display:none">Hidden</span>
+    <!-- to understand Attribute-->
+</div>
+<a id="linkOne" href="https://example.com">Visit</a>
+<input type="text" id="inputField">
+
+<div id="cardBox">Hello</div>
+<button id="changeBtn">Change</button>
+
+<script>
+ /*
+Text change karna
+HTML change karna
+Attributes handle karna
+Classes manage karna
+Styles change karna
+Special element properties
+ */
+//to change inertext:               innerHTML,  innerText,  textContent
+//innerHTML                         Ye element ke andar ka poora HTML read aur replace karta ha
+let elementOne = document.getElementById("boxOne");
+//console.log(elementOne.innerHTML);
+elementOne.innerHTML="The updated text"
+//innerText                          just visible text ko replace krta ha 
+let elementTwo = document.getElementById("textBox");
+//console.log(elementTwo.innerText);
+
+//InnerContent                      Ye visible + hidden dono text read karta hai.
+console.log(elementTwo.textContent);
+//output Hello Hidden
+
+//attributes            id,class,href,src,type,value,placeholder
+let anchorElement = document.getElementById("linkOne");
+//console.log(anchorElement.getAttribute("href"));
+//setAttribute()
+anchorElement.setAttribute("href", "https://google.com");
+//removeAttribute()
+anchorElement.removeAttribute("href");
+//hasAttribute() return true/false
+            //classList
+let cardElement = document.querySelector(".card");
+cardElement.classList.add("activeClass");
+//remove
+cardElement.classList.remove("activeClass");
+//toggle if has then remove if not then add
+cardElement.classList.toggle("darkMode");
+//replace
+cardElement.classList.replace("old", "new");
+//to change style
+cardElement.style.backgroundColor = "black";
+cardElement.style.color = "white";
+cardElement.style.fontSize = "20px";
+//Input Elements Handle Karna
+let inputElement = document.getElementById("inputField");
+inputElement.value = "Umair";
+console.log(inputElement.value);
+//project
+let boxElement = document.getElementById("cardBox");
+let buttonElement = document.getElementById("changeBtn");
+
+buttonElement.addEventListener("click", function(){
+
+    boxElement.textContent = "Updated Text";
+    boxElement.classList.add("highlight");
+    boxElement.style.backgroundColor = "yellow";
+
+});
+</script>
+
+</body>
+</html>
